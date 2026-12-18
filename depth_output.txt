@@ -1,0 +1,11 @@
+103935 weighted graphs; 242 positive equalities; 556 repeated active endpoints
+controls: lowering baseline or dropping opposite-sum constraint fails
+12 Pauli peak cases at one and two copies; 41618 search nodes
+three commuting product states: no gain even above the bias threshold
+thresholds 17/18/19; slope and both equality endpoints on 404 rational samples
+2295 maximal isotropic subspaces
+n 1 t 12 M 12 unit 13 mixed 972 long 1782 best 48/13
+n 1 t 1 M 1 unit 1 mixed 972 long 1782 best 4
+n 2 t 1 M 1 unit 2 mixed 1350 long 0 best 1
+n 2 t 5 M 9 unit 17 mixed 1338 long 0 best 18/17
+n 2 t 5 M 9 unit 5 mixed 1350 long 0 best 18/5

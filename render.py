@@ -9,6 +9,9 @@ output = "proof.pdf"
 if "--budget" in sys.argv:
     files = "budget recursion constant transfer anchor pair-budget sharp limit equality".split()
     output = "budget.pdf"
+if "--depth" in sys.argv:
+    files = "depth threshold peak excess depth-endpoints".split()
+    output = "depth.pdf"
 src = [Path(f + ".md").read_text() for f in files]
 run(
     [

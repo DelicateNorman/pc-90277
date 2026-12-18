@@ -1,6 +1,18 @@
 # Bounds and restricted equality for collective Clifford gain
 
-[New nine-page proof](budget.pdf) · [Check scope](budget-checks.md) · [Output](budget_output.txt) · [New log](budget-log.md) · [Timed extracts](budget-trace.jsonl)
+[Five-page depth proof](depth.pdf) · [Checks](depth-checks.md) · [Output](depth_output.txt) · [Development](depth-log.md) · [Timed extracts](depth-trace.jsonl)
+
+**Maximum bias and depth.** Write $t$ for the largest nonidentity Pauli bias and $M$ for the single-copy depth. The [support count](threshold.md) gives
+$$
+ \frac{M_k}{kM}\le1+\frac{t}{M}(nt-1)_+\le\max(1,nM).
+$$
+Thus $t\le1/n$ prevents activation, a sharp universal threshold for $n>2$. The last bound is exact at every prescribed $0<M\le1/\sqrt{2n}$. See [all maximizers](peak.md), including a possible extra Pauli coefficient.
+
+**No cover assumption at low depth.** For $n\ge18$ the supremum over $0<M\le\sqrt{2/n}$ and all copy counts is $\sqrt{n/2}$, attained only by the flat anticommuting state up to Clifford conjugation, with even counts for finite equality. [Statement](depth.md) · [Cubic estimate](excess.md) · [Endpoint analysis](depth-endpoints.md).
+
+## General bound and local square inclusion
+
+[Nine-page proof](budget.pdf) · [Check scope](budget-checks.md) · [Output](budget_output.txt) · [New log](budget-log.md) · [Timed extracts](budget-trace.jsonl)
 
 **General estimate.** For the ratio in [PC-90277](https://github.com/OpenRSI-Foundation/physics-commons/issues/2695), the limsup of $R_n(\log n)^{3/2}/n$ is below 1.989. The proof gives a finite sum bound too. The unrestricted square-root question is open here.
 
@@ -31,8 +43,10 @@ python3 -B words_check.py
 python3 -B budget_check.py
 python3 -B anchor_check.py
 python3 -B reserve_check.py
+python3 -B depth_check.py
+python3 -B space_check.py
 ~~~
 
-To rebuild the PDFs use **python3 -B render.py** and **python3 -B render.py --budget** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
+To rebuild the PDFs use **python3 -B render.py**, **python3 -B render.py --budget** and **python3 -B render.py --depth** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), equal contributions (50% each): supervision and computing resources. OpenAI Codex (gpt-6.3-astra xhigh) for research, derivation, testing and writing. Original text and data CC BY 4.0; original code Apache-2.0.
