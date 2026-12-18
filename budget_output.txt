@@ -1,0 +1,15 @@
+Author diagnostics only. Python 3.12.3. All arithmetic is exact.
+
+python3 -B budget_check.py
+series g bounds in millionths: 2 -4 C squared upper (ceiling, millionths): 3952909
+alternate g bounds in millionths: 2 -4 C squared upper (ceiling, millionths): 3952909
+32768 weighted graph tests
+
+python3 -B anchor_check.py
+1424 independent cases; 1216 with repetitions; 1951 excluded
+47616 augmented lists; 5696 weighted tests
+central path scores 2 > 3/2; centrality exception necessary
+
+python3 -B reserve_check.py
+896 independent reserve configurations; 1408 excluded
+threshold 511/512/513; boundary Holder slack verified

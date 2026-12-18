@@ -1,4 +1,16 @@
-# Uniform upper bounds for collective Clifford gain
+# Bounds and restricted equality for collective Clifford gain
+
+[New nine-page proof](budget.pdf) · [Check scope](budget-checks.md) · [Output](budget_output.txt) · [New log](budget-log.md) · [Timed extracts](budget-trace.jsonl)
+
+**General estimate.** For the ratio in [PC-90277](https://github.com/OpenRSI-Foundation/physics-commons/issues/2695), the limsup of $R_n(\log n)^{3/2}/n$ is below 1.989. The proof gives a finite sum bound too. The unrestricted square-root question is open here.
+
+**Restricted exact optimum.** Suppose that for every list of up to $2n$ nonidentity Pauli labels, one can sample a commuting subset so that each listed label is included with probability at least its squared bias. The distribution may depend on the list. For every $n\ge512$ the exact supremum for this class is $\sqrt{n/2}$. Even after taking a supremum over copy counts, only the flat anticommuting state and its Clifford images attain it. The optimizing finite copy counts are precisely the even ones. The restriction strictly extends the earlier sufficient top-weight hypothesis, but a 24-label example rules out automatic satisfaction.
+
+* [Second proof](budget.md): [weighted recursion](recursion.md) and [constant](constant.md).
+* [Cover transfer](transfer.md), [independent anchors](anchor.md), [pair estimate](pair-budget.md) and [exact optimum](sharp.md).
+* [Limiting argument](limit.md) and [classification of equality](equality.md).
+
+## Earlier estimate and alternative method
 
 [Question #2695](https://github.com/OpenRSI-Foundation/physics-commons/issues/2695) · [Five-page proof](proof.pdf) · [Finite checks](checks.md) · [Outputs](check_output.txt) · [Work log](log.md) · [Timed activity](trace.jsonl)
 
@@ -16,8 +28,11 @@ From this folder use Python 3.12.3 with assertions on, standard library only:
 python3 -B color_check.py
 python3 -B sample_check.py
 python3 -B words_check.py
+python3 -B budget_check.py
+python3 -B anchor_check.py
+python3 -B reserve_check.py
 ~~~
 
-To rebuild the PDF use **python3 -B render.py** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
+To rebuild the PDFs use **python3 -B render.py** and **python3 -B render.py --budget** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), equal contributions (50% each): supervision and computing resources. OpenAI Codex (gpt-6.3-astra xhigh) for research, derivation, testing and writing. Original text and data CC BY 4.0; original code Apache-2.0.

@@ -1,0 +1,12 @@
+# A budget shared across all pairs
+
+Here and below support counts nonidentity copies. Consider the support-two rows of the frame. A row on copies $i,j$ is central if its label at $i$ commutes with every support-two projection there, equivalently at $j$ (the two signs must cancel). Call all central rows and all support-one rows the reserve. Their projections commute locally with each other and all support-two projections. For singleton rows this follows from global commutation. See also the [proposal's pair argument](https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a0d7de0ea5dc01f89f65b7e3450acc5d782c374f/collective/pair.md).
+
+For each unordered pair choose **any** subset of its noncentral rows commuting locally on one end, and hence on both. These chosen rows commute locally even across different pairs, since different pairs have at most one copy in common. Write $w_e$ for the product of the two biases on row $e$. Write $kMz$ for the total weight of the reserve. We claim $0\le z\le1$ and
+$$
+ \sum_{\text{chosen }e} w_e\le k M^2(1-z)/2. \tag{6}
+$$
+
+**An extra direction.** In each nonempty pair choose an anchor row having the largest individual end bias in that pair's chosen subset. Adjoin a singleton consisting of one end of that anchor to the list consisting of the chosen rows **and the entire reserve**. The enlarged binary list is independent: for each new singleton, noncentrality supplies a support-two row of the original frame anticommuting at that end. This witness has the same pair of copies, since its other end must also anticommute with the anchor. It commutes globally with every original row and with every **other** new singleton: at a shared copy of different pairs this follows from global commutation with the other anchor. Pairing a putative dependence with this witness eliminates the specified singleton's coefficient. The original list was independent.
+
+Apply the assignment argument to this enlarged list (only independence is needed). The singleton is assigned at its own end, so the anchor row must be assigned at the other. Thus in addition to one charge for each reserve row we have independent local charges with **both** ends of each anchor charged, and one end of each other row. At every copy these labels commute, so the sum of their biases is at most $M$. Write $s_i$ for the sum of the reserve charges at copy $i$. Since each reserve weight is at most its charged bias, $\sum_i s_i\ge kMz$ and $z\le1$. The individual $s_i$ can depend on the chosen rows, but $z$ does not.
