@@ -1,0 +1,23 @@
+# Uniform upper bounds for collective Clifford gain
+
+[Question #2695](https://github.com/OpenRSI-Foundation/physics-commons/issues/2695) · [Five-page proof](proof.pdf) · [Finite checks](checks.md) · [Outputs](check_output.txt) · [Work log](log.md) · [Timed activity](trace.jsonl)
+
+**Partial result.** For $n$ qubits per copy the worst-case ratio of the depth obtainable jointly per copy to the best one-copy depth is $O(n/(\log n)^{3/2})$. This is uniform in both the state and the copy count. With bounded single-copy depth the bound becomes $O(n(\log\log n/\log n)^2)$. Neither determines whether the sharp scale is $\sqrt{n/2}$.
+
+1. [Clifford model](result.md) and [coloring with dependent labels](color.md). Bound the number of classes by branching at a pivot, using an orthogonal quotient for the commuting branch.
+2. [Sampling](sample.md). A random commuting set can preserve all the factors of a product with probability controlled by the product, even when many biases approach one.
+3. [Application to words](words.md) and [rates](rates.md). For each copy, use a single random choice shared by all words. Global commutation then forces local commutation on the assigned copy.
+
+The formulation follows [Kerzner et al.](https://arxiv.org/abs/2611.35309v1) and [our earlier notes](https://github.com/DelicateNorman/pc-open-questions-20261216/tree/a0d7de0ea5dc01f89f65b7e3450acc5d782c374f/collective). For a different question about coloring without a depth constraint see [Stempin, Llorens and Huber](https://arxiv.org/abs/2608.20113v1).
+
+From this folder use Python 3.12.3 with assertions on, standard library only:
+
+~~~sh
+python3 -B color_check.py
+python3 -B sample_check.py
+python3 -B words_check.py
+~~~
+
+To rebuild the PDF use **python3 -B render.py** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
+
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), equal contributions (50% each): supervision and computing resources. OpenAI Codex (gpt-6.3-astra xhigh) for research, derivation, testing and writing. Original text and data CC BY 4.0; original code Apache-2.0.

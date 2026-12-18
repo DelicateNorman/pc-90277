@@ -1,0 +1,13 @@
+Author diagnostics only. Python 3.12.3, standard library, assertions enabled.
+
+python3 -B color_check.py
+32767 subsets; largest output 9 dependent class occurs in 9312
+deleting pivot 1 from {1,2,3} leaves commuting rank 2
+
+python3 -B sample_check.py
+225 product states; 1368 weighted outcomes
+two squared biases 1/2 on labels 1 and 4: common strong set invalid
+low pair: separate choices can keep both; a shared choice never does
+
+python3 -B words_check.py
+3780 frames; 3672 noncommuting assigned pairs; 58752 common choices
